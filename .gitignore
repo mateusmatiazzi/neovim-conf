@@ -1,9 +1,14 @@
-tt.*
-.tests
-doc/tags
-debug
-.repro
-foo.*
+.DS_Store
 *.log
 data
-.DS_Store
+debug
+.repro
+.tests
+doc/tags
+
+# Prevent accidental secret or machine-local leaks
+.env
+.env.*
+*.pem
+*.key
+*.local.lua
