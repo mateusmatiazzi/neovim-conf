@@ -1,4 +1,4 @@
--- UI customizations: instant scope indent guide and GoLand Darcula theme
+-- UI customizations: instant scope indent guide and official IntelliJ IDEA Dark theme
 return {
   -- Disable scope highlight animation so the indent guide updates immediately
   {
@@ -12,40 +12,37 @@ return {
     },
   },
 
-  -- GoLand / JetBrains Darcula theme
+  -- JetBrains / IntelliJ IDEA Dark theme (official IntelliJ palette)
   {
-    "xiantang/darcula-dark.nvim",
+    "nickkadutskyi/jb.nvim",
     lazy = false,
     priority = 1000,
-    config = function()
-      require("darcula").setup({
-        override = function()
-          return {
-            dark = "#1c1b1d", -- Main editor background (ZenNotes canvas)
-            very_dark_gray = "#141315", -- Darker surfaces (ZenNotes sidebar)
-            background = "#252427", -- CursorLine / subtle selection surface
-            dark_grey = "#232225", -- StatusLine surface
-            dark_charcoal_gray = "#272629", -- Subtle chrome / borders
-          }
-        end,
-        opt = {
-          integrations = {
-            telescope = false,
-            snacks = true,
-            lualine = true,
-            lsp_semantics_token = true,
-            nvim_cmp = false,
-            dap_nvim = false,
-          },
+    opts = {
+      snacks = {
+        explorer = {
+          enabled = true,
         },
-      })
+      },
+    },
+    config = function(_, opts)
+      require("jb").setup(opts)
+      vim.o.background = "dark"
+      vim.cmd.colorscheme("jb")
     end,
   },
 
   {
     "LazyVim/LazyVim",
     opts = {
-      colorscheme = "darcula-dark",
+      colorscheme = "jb",
     },
+  },
+
+  {
+    "nvim-lualine/lualine.nvim",
+    opts = function(_, opts)
+      opts.options = opts.options or {}
+      opts.options.theme = "jb"
+    end,
   },
 }

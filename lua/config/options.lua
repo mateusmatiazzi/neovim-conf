@@ -10,6 +10,14 @@ vim.opt.number = true
 vim.opt.relativenumber = false
 vim.opt.belloff = "all"
 
+-- IntelliJ-style soft-wrap for long lines
+vim.opt.wrap = true
+vim.opt.linebreak = true
+vim.opt.breakindent = true
+vim.opt.breakindentopt = "shift:2,min:20"
+vim.opt.showbreak = "↪ "
+vim.opt.smoothscroll = true
+
 -- Fallback to Homebrew OpenJDK 21 for jdtls if JAVA_HOME is not set
 if not vim.env.JAVA_HOME or vim.env.JAVA_HOME == "" then
   local jdk_home = "/opt/homebrew/opt/openjdk@21/libexec/openjdk.jdk/Contents/Home"
